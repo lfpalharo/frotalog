@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrotaLog | Controle de Frota</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><h1>FrotaLog</h1><p>Central de operações logísticas</p><nav><a href="#dashboard">Dashboard</a><a href="#veiculos">Veículos</a><a href="#entregas">Entregas</a></nav></div></header>
+<main class="wrap">
+<p id="mensagem" role="status" aria-live="polite">Conectando ao MockAPI...</p>
+<button id="atualizar" type="button">Atualizar dados</button>
+<section id="dashboard"><h2>Dashboard</h2><div class="grid indicadores">
+<article class="card"><h3>Total de veículos</h3><strong id="total">—</strong></article>
+<article class="card"><h3>Em trânsito</h3><strong id="transito">—</strong></article>
+<article class="card"><h3>Disponíveis</h3><strong id="disponiveis">—</strong></article>
+<article class="card erro"><h3>Em manutenção</h3><strong id="manutencao">—</strong></article>
+<article class="card"><h3>Total de entregas</h3><strong id="totalEntregas">—</strong></article>
+<article class="card"><h3>Valor das cargas</h3><strong id="totalCarga">—</strong></article></div>
+<div class="grid graficos"><article class="card"><h3>Situação da frota</h3><div id="graficoFrota" class="grafico" aria-label="Distribuição dos veículos por status"></div></article><article class="card"><h3>Valor das cargas por destino</h3><div id="graficoCarga" class="grafico" aria-label="Valor das cargas por destino"></div></article></div></section>
+<section id="veiculos"><h2>Veículos</h2><form id="formVeiculo" class="card"><h3 id="tituloVeiculo">Cadastrar veículo</h3><input type="hidden" id="veiculoEdicao"><div class="campos">
+<div><label for="placa">Placa</label><input id="placa" required pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" maxlength="7" placeholder="ABC1D23" title="ABC1234 ou ABC1D23, sem hífen"></div>
+<div><label for="modelo">Modelo</label><input id="modelo" required maxlength="100" placeholder="Volvo FH 540"></div>
+<div><label for="motorista">Motorista</label><input id="motorista" required maxlength="100"></div>
+<div><label for="status">Status</label><select id="status" required><option value="Disponível">Disponível</option><option value="Em Trânsito">Em Trânsito</option><option value="Manutenção">Manutenção</option></select></div></div><div class="acoes"><button type="submit">Salvar veículo</button><button type="button" class="secundario" id="cancelarVeiculo">Cancelar</button></div></form>
+<label for="busca">Buscar veículos</label><input id="busca" placeholder="Placa, modelo ou motorista"><div id="listaVeiculos" class="grid"></div></section>
+<section id="entregas"><h2>Entregas</h2><form id="formEntrega" class="card"><h3 id="tituloEntrega">Cadastrar entrega</h3><input type="hidden" id="entregaEdicao"><div class="campos">
+<div><label for="veiculoId">Veículo</label><select id="veiculoId" required><option value="">Selecione</option></select></div>
+<div><label for="destino">Destino (Cidade/UF)</label><input id="destino" required placeholder="Ubá/MG" maxlength="100"></div>
+<div><label for="valor_carga">Valor da carga (R$)</label><input id="valor_carga" type="number" min="0" step="0.01" required></div>
+<div><label for="prazo">Prazo</label><input id="prazo" type="date" required></div></div><div class="acoes"><button type="submit">Salvar entrega</button><button type="button" class="secundario" id="cancelarEntrega">Cancelar</button></div></form><div id="listaEntregas" class="grid"></div>
+<div class="card tabela"><h3>Relatório de entregas</h3><table><thead><tr><th scope="col">Veículo</th><th scope="col">Destino</th><th scope="col">Carga</th><th scope="col">Prazo</th></tr></thead><tbody id="tabelaEntregas"></tbody></table></div></section>
+</main><footer>FrotaLog — Projeto Integrador de Desenvolvimento de Interfaces</footer>
+</body></html>
